@@ -1,0 +1,102 @@
+name: Shared checks
+
+# Each util calls this file. The README lists what it checks and how to use it.
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: The folder that holds the util
+        type: string
+        default: .
+      install:
+        description: The command that installs the util's packages
+        type: string
+        default: npm ci
+      wording-paths:
+        description: Folders of code, and Markdown files, to check for wording
+        type: string
+        default: src README.md
+
+permissions:
+  contents: read
+
+jobs:
+  wording:
+    name: Wording
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: ${{ inputs.install }}
+        working-directory: ${{ inputs.directory }}
+      - name: Install OneRead
+        run: |
+          python3 -m venv "$RUNNER_TEMP/oneread"
+          "$RUNNER_TEMP/oneread/bin/pip" install "git+https://github.com/zorost/oneread@2ca410464a10533480de93368f56792e8fc4908c"
+          echo "$RUNNER_TEMP/oneread/bin" >> "$GITHUB_PATH"
+      - run: npx check-wording ${{ inputs.wording-paths }}
+        working-directory: ${{ inputs.directory }}
+
+  security:
+    name: Secrets and vulnerable packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Look for secrets in every commit
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --verbose .
+      - run: ${{ inputs.install }}
+        working-directory: ${{ inputs.directory }}
+      - name: Look for packages with known vulnerabilities
+        run: npm audit --audit-level=high
+        working-directory: ${{ inputs.directory }}
+
+  screens:
+    name: Screens before and after
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: after
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Both versions run here, one after the other, because another PC can draw the same page differently.
+      # A version with a layout problem, or with no screen tests yet, must not stop the comparison.
+      - name: Take the pictures
+        run: |
+          for version in before after; do
+            (
+              cd "$version/${{ inputs.directory }}" &&
+              ${{ inputs.install }} &&
+              npx playwright install --with-deps chromium &&
+              SCREENS_DIR="$RUNNER_TEMP/$version" npx playwright test screens --project=chromium
+            ) || echo "::notice::The screen tests for the version $version did not all pass."
+          done
+      - name: Compare them
+        run: npx compare-screens "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" "$RUNNER_TEMP/screens.html" >> "$GITHUB_STEP_SUMMARY"
+        working-directory: after/${{ inputs.directory }}
+      - id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/screens.html
+          archive: false
+      - run: echo "[Open the pictures](${{ steps.upload.outputs.artifact-url }})" >> "$GITHUB_STEP_SUMMARY"
