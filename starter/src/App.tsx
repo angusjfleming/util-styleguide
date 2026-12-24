@@ -16,9 +16,6 @@ export function App() {
     <div className="app">
       <header>
         <span className="brand">New util</span>
-        <div className="toolbar" role="toolbar" aria-label="Page">
-          <ThemePicker storageKey="new-util.theme" />
-        </div>
       </header>
 
       <div className="workspace">
@@ -65,6 +62,7 @@ export function App() {
         <button type="button" className="link" onClick={() => setShowingAbout(true)}>
           About
         </button>
+        <ThemePicker storageKey="new-util.theme" />
       </footer>
 
       {isShowingAbout && (

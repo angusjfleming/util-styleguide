@@ -10,7 +10,7 @@ Use what is here before you make something new. If a second util needs a part, m
 
 | Need | Use |
 |---|---|
-| Light and dark switch | `ThemePicker`, in the top bar |
+| Light and dark switch | `ThemePicker`, at the right of the bottom bar |
 | Question, information or steps in a box | `Dialog` |
 | Text box that checks its value | `Field` |
 | Command to copy | `CopyCommand` |
@@ -21,13 +21,13 @@ Use what is here before you make something new. If a second util needs a part, m
 
 ## Layout
 
-- Top bar: util name, then left-aligned buttons, then the theme switch. The main action is last and uses `primary`.
+- Top bar: util name, then left-aligned buttons. The main action is last and uses `primary`.
 - `workspace`: side menu, main area, and an optional `details` column.
 - `start`: a large `drop-zone` for the first action, with other ways to begin beside it.
 - `band`: the state of the page and the control that changes it.
 - `panel`: a group that needs a background. Add `notes` for advice or `risk` for danger.
 - `message`: one line under the top bar that says what just happened.
-- Footer: an About link. It opens a box with the purpose, any "not affiliated" note, and where to report a problem.
+- Bottom bar (`footer`): an About link on the left and the theme switch on the right. About opens a box with the purpose, any "not affiliated" note, and where to report a problem.
 - Every page must fit a 390 px wide window and work with the keyboard alone.
 
 ## Look
