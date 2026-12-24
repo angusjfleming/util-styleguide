@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # Tests the starter against the style guide in this change, not the last released one.
+      # Tests the starter against the style guide in this change, not the one on main.
       - run: npm pack
       - run: npm install ../util-styleguide-*.tgz
         working-directory: starter
