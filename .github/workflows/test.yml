@@ -25,3 +25,11 @@ jobs:
         working-directory: starter
       - run: npm run test:browser
         working-directory: starter
+
+  # The same checks that each util runs, on the starter and on the style guide's own words.
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      directory: starter
+      install: (cd .. && npm pack) && npm install ../util-styleguide-*.tgz
+      wording-paths: src ../src ../README.md ../GUIDE.md

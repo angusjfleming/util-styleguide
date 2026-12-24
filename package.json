@@ -1,6 +1,6 @@
 {
   "name": "util-styleguide",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shared style guide: look, working parts and rules for small Windows admin utils.",
   "type": "module",
   "exports": {
@@ -9,13 +9,33 @@
     "./vite": {
       "types": "./vite.d.ts",
       "default": "./vite.js"
+    },
+    "./checks": {
+      "types": "./checks/layout.d.ts",
+      "default": "./checks/layout.js"
     }
   },
-  "files": ["src", "styles.css", "vite.js", "vite.d.ts", "GUIDE.md"],
+  "files": [
+    "src",
+    "checks",
+    "styles.css",
+    "vite.js",
+    "vite.d.ts",
+    "GUIDE.md"
+  ],
   "peerDependencies": {
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.5"
+  },
+  "bin": {
+    "check-wording": "checks/wording.js",
+    "check-public-text": "checks/public-text.js",
+    "compare-screens": "checks/compare-screens.js"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
   }
 }

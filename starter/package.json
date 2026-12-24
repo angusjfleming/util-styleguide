@@ -10,7 +10,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test:browser": "playwright test",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "prepare": "git config core.hooksPath node_modules/util-styleguide/checks/git-hooks || exit 0"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
