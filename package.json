@@ -1,0 +1,21 @@
+{
+  "name": "util-styleguide",
+  "version": "1.0.0",
+  "description": "Shared style guide: look, working parts and rules for small Windows admin utils.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./styles.css",
+    "./vite": {
+      "types": "./vite.d.ts",
+      "default": "./vite.js"
+    }
+  },
+  "files": ["src", "styles.css", "vite.js", "vite.d.ts", "GUIDE.md"],
+  "peerDependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5"
+  }
+}

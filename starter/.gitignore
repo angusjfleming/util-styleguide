@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-single-file/
+test-results/
+playwright-report/
+.vscode/

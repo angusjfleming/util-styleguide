@@ -1,0 +1,27 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Tests the starter against the style guide in this change, not the last released one.
+      - run: npm pack
+      - run: npm install ../util-styleguide-*.tgz
+        working-directory: starter
+      - run: npx playwright install --with-deps chromium
+        working-directory: starter
+      - run: npm run test:browser
+        working-directory: starter
