@@ -24,6 +24,7 @@ Use what is here before you make something new. If a second util needs a part, m
 - Top bar: util name, then left-aligned buttons. The main action is last and uses `primary`.
 - `workspace`: side menu, main area, and an optional `details` column.
 - `start`: a large `drop-zone` for the first action, with other ways to begin beside it.
+- Items in one bar line up. `findMisaligned` from `util-styleguide/checks` tests this.
 - `band`: the state of the page and the control that changes it.
 - `panel`: a group that needs a background. Add `notes` for advice or `risk` for danger.
 - `message`: one line under the top bar that says what just happened.
@@ -39,16 +40,16 @@ Use what is here before you make something new. If a second util needs a part, m
 - Do not use small labels above headings, purple, gradients, grids of cards, emoji, badges that are always on, or movement for decoration.
 - Show less first. Fold away detail that is safe to ignore. Never fold away a risk.
 
-Two outside references help when a screen feels crowded: [Impeccable](https://github.com/pbakaus/impeccable), "distill" and "layout", and Vercel's Web Interface Guidelines.
+If a screen feels crowded, use these outside references: [Impeccable](https://github.com/pbakaus/impeccable), "distill" and "layout", and Vercel's Web Interface Guidelines.
 
 ## Words
 
-- Write short, plain sentences in the style of ASD-STE100. [OneRead](https://github.com/zorost/oneread) can check text.
+- Write short, plain sentences in the style of ASD-STE100. `npx check-wording` checks this with [OneRead](https://github.com/zorost/oneread).
 - One idea in each sentence. Use the active voice and the present tense.
-- Do not use contractions, or "should", "would", "may", "might" or "could".
+- Do not use contractions, or `should`, `would`, `may`, `might` or `could`.
 - A button says what it does: "Remove default rules", not "OK".
 - An error says what happened, then what to do next.
-- Before a risky step, say what changes and if it can be undone.
+- Before a risky step, say what changes and whether it can be undone.
 - Do not use hype, or words about how the util is built.
 
 ## Promises every util keeps

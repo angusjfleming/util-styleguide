@@ -1,0 +1,3 @@
+#!/bin/sh
+# A util turns this on with the "prepare" script in its package.json.
+exec node "$(dirname "$0")/../public-text.js" --push

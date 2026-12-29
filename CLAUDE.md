@@ -1,0 +1,4 @@
+- Before you change a part or write text, read `GUIDE.md`.
+- Make each change in a pull request. Do not push to `main`.
+- Before you push, run `git config core.hooksPath checks/git-hooks` once in each clone. It checks commits for private text.
+- Before you open or edit a pull request, or post a comment, write the text to a file and run `node checks/public-text.js <file>`.
